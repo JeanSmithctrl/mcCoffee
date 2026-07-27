@@ -16,7 +16,7 @@ def hookFunForProcess(spyMgr, win_fun, funPID):
         hook = spyMgr.CreateHook(win_fun, 0)
         hook.Attach(funPID, True)
         hook.Hook(True)
-
+        return hook
     except Exception as e:
         print(f"hooking failed: {e}")
     # try:
@@ -25,6 +25,6 @@ def hookFunForProcess(spyMgr, win_fun, funPID):
     #       print(f'{win_fun} state check failed because {e}')
     return hook
 
-# def startFunandHook(spyMgr, win_fun, target):
-#     # funPID = startFunGetPID(target)
-#     hook = hookFunForProcess(spyMgr, win_fun, funPID)
+def startFunandHook(spyMgr, win_fun, target):
+    funPID = startFunGetPID(target)
+    hook = hookFunForProcess(spyMgr, win_fun, funPID)
